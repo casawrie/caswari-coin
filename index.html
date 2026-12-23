@@ -71,7 +71,7 @@
    
   </section>
   <section id="page-backup" class="hidden">
-   <div class="panel"><h2>Backup & Pemulihan Data</h2><p class="muted">Backup menyimpan identitas sekolah, siswa, kelas, guru, transaksi, dan nomor transaksi berikutnya dalam berkas JSON.</p><div class="actions"><button onclick="backupData()">Unduh Backup JSON</button><label class="field" style="max-width:280px"><span style="font-weight:700;font-size:12px">Pulihkan dari file JSON</span><input type="file" id="restoreFile" accept="application/json,.json" onchange="restoreData(event)"></label></div></div>
+   <div class="panel"><h2>Backup & Pemulihan Data</h2><p class="muted">Backup menyimpan identitas sekolah, siswa, kelas, guru, transaksi, dan nomor transaksi berikutnya dalam berkas JSON.</p><div class="actions"><button onclick="backupData()">Unduh Backup JSON</button><button class="danger" onclick="resetAllData()">Reset Semua Data</button><label class="field" style="max-width:280px"><span style="font-weight:700;font-size:12px">Pulihkan dari file JSON</span><input type="file" id="restoreFile" accept="application/json,.json" onchange="restoreData(event)"></label></div></div>
   </section>
  </main>
  <footer class="footer"><b>CASWARI COIN</b> <span style="color:#555">|</span> <span id="footerSchool">Nama Sekolah</span></footer>
@@ -136,7 +136,40 @@ function printReport(){if(document.getElementById('reportType').value==='student
 function printClassReport(kelas){const list=data.siswa.filter(s=>s.kelas===kelas&&s.aktif!==false).sort((a,b)=>a.nama.localeCompare(b.nama,'id'));const total=list.reduce((a,s)=>a+balance(s.id),0),guru=data.guruKelas[kelas]||'................................';const body=`<div class="print-meta">Kelas/Kelompok: <b>${esc(kelas)}</b></div><table><thead><tr><th>No.</th><th>Nama Siswa</th><th>NIS/NISN</th><th>Saldo Tabungan</th></tr></thead><tbody>${list.map((s,i)=>`<tr><td>${i+1}</td><td>${esc(s.nama)}</td><td>${esc(s.nis||'-')}</td><td>${money(balance(s.id))}</td></tr>`).join('')}<tr><th colspan="3" style="text-align:right">TOTAL TABUNGAN KELAS</th><th>${money(total)}</th></tr></tbody></table>${printDateLine()}<div class="signatures"><div>Mengetahui,<br>Kepala Sekolah<div class="sign-space"></div><b>${esc(data.pengaturan.kepalaSekolah||'................................')}</b></div><div>Guru Kelas / Penanggung Jawab<div class="sign-space"></div><b>${esc(guru)}</b></div></div>`;makePrintShell('BUKU TABUNGAN PER KELAS',body);}
 function printStudentReport(id){const s=studentById(id);if(!s)return;const tx=data.transaksi.filter(t=>t.siswaId===id).sort(sortTxAsc);let running=0;const rows=tx.map(t=>{running+=t.jenis==='setoran'?Number(t.jumlah):-Number(t.jumlah);return `<tr><td>${esc(t.tanggal)} ${esc(t.waktu||'')}</td><td>${esc(t.kode)}</td><td>${esc(t.keterangan||(t.jenis==='setoran'?'Setoran':'Penarikan'))}</td><td>${t.jenis==='setoran'?money(t.jumlah):'-'}</td><td>${t.jenis==='penarikan'?money(t.jumlah):'-'}</td><td>${money(running)}</td></tr>`}).join('');const dep=tx.filter(t=>t.jenis==='setoran').reduce((a,t)=>a+Number(t.jumlah),0),wit=tx.filter(t=>t.jenis==='penarikan').reduce((a,t)=>a+Number(t.jumlah),0),guru=data.guruKelas[s.kelas]||'................................';const ident=`<div class="print-ident"><div class="ident-lines"><div><b>Nama</b>: ${esc(s.nama)}</div>${s.nis?`<div><b>NIS/NISN</b>: ${esc(s.nis)}</div>`:''}<div><b>Kelas</b>: ${esc(s.kelas)}</div><div><b>Guru Kelas</b>: ${esc(guru)}</div></div>${qrMarkup(s)}</div>`;const body=ident+`<table><thead><tr><th>Tanggal</th><th>Kode</th><th>Keterangan</th><th>Setoran</th><th>Penarikan</th><th>Saldo</th></tr></thead><tbody>${rows||'<tr><td colspan="6" style="text-align:center">Belum ada transaksi</td></tr>'}</tbody></table><div class="summary"><div><span>Total Setoran</span><b>${money(dep)}</b></div><div><span>Total Penarikan</span><b>${money(wit)}</b></div><div class="balance"><span>SALDO AKHIR</span><span>${money(balance(id))}</span></div></div>${printDateLine()}<div class="signatures"><div>Mengetahui,<br>Kepala Sekolah<div class="sign-space"></div><b>${esc(data.pengaturan.kepalaSekolah||'................................')}</b></div><div>Guru Kelas / Penanggung Jawab<div class="sign-space"></div><b>${esc(guru)}</b></div></div>`;makePrintShell('BUKU TABUNGAN SISWA',body);}
 function showStudentCard(id){const s=studentById(id);if(!s)return;const tx=data.transaksi.filter(t=>t.siswaId===id).sort(sortTxAsc);let running=0;const rows=tx.map(t=>{running+=t.jenis==='setoran'?Number(t.jumlah):-Number(t.jumlah);return `<tr><td>${esc(t.tanggal)}</td><td>${esc(t.kode)}</td><td>${esc(t.jenis)}</td><td>${money(t.jumlah)}</td><td>${money(running)}</td></tr>`}).join('');makePrintShell('BUKU TABUNGAN SISWA',`<div class="print-ident"><div class="ident-lines"><div><b>Nama</b>: ${esc(s.nama)}</div>${s.nis?`<div><b>NIS/NISN</b>: ${esc(s.nis)}</div>`:''}<div><b>Kelas</b>: ${esc(s.kelas)}</div></div>${qrMarkup(s)}</div><table><thead><tr><th>Tanggal</th><th>Kode</th><th>Jenis</th><th>Jumlah</th><th>Saldo</th></tr></thead><tbody>${rows}</tbody></table><div class="summary balance">SALDO AKHIR: ${money(balance(id))}</div>`);}
-// Initial setup
+function resetAllData(){
+ if(!confirm('PERINGATAN!\n\nSemua identitas sekolah, siswa, guru, transaksi, riwayat, dan saldo akan dihapus.\n\nUnduh backup terlebih dahulu.\n\nLanjutkan?'))return;
+
+ if(!confirm('KONFIRMASI TERAKHIR!\n\nYakin ingin menghapus seluruh data CASWARI COIN?'))return;
+
+ data=blankData();
+ save();
+
+ editingStudentId=null;
+ editingTxId=null;
+
+ document.getElementById('studentSearch').value='';
+ document.getElementById('savingsSearch').value='';
+ document.getElementById('filterFrom').value='';
+ document.getElementById('filterTo').value='';
+ document.getElementById('filterType').value='';
+ document.getElementById('filterName').value='';
+
+ refreshClassSelects();
+ renderSettings();
+ resetTxForm();
+ renderDashboard();
+ renderStudents();
+ renderSavingsList();
+ renderHistory();
+
+ document.getElementById('restoreFile').value='';
+
+ closeModal();
+ showPage('dashboard');
+
+ alert('Reset berhasil! CASWARI COIN siap digunakan kembali.');
+}
+ // Initial setup
 refreshClassSelects();document.getElementById('txDate').value=dateToday();document.getElementById('txTime').value=new Date().toTimeString().slice(0,5);updateHeader();renderDashboard();
 if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('service-worker.js').catch(()=>{});});}
 </script>
