@@ -1,826 +1,106 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#14243a">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#14243a">
 <title>CASWARI COIN</title>
-
 <style>
-:root {
-  --navy:#14243a;
-  --gold:#d8b66a;
-  --bg:#f3f5f8;
-  --white:#fff;
-  --text:#263445;
-  --muted:#6b7280;
-  --border:#e5e7eb;
-  --green:#16834a;
-  --red:#c0392b;
-}
-* {box-sizing:border-box}
-body {
-  margin:0;
-  font-family:Arial,sans-serif;
-  background:var(--bg);
-  color:var(--text);
-  font-size:14px;
-}
-header {
-  background:var(--navy);
-  color:white;
-  padding:18px 16px;
-  display:flex;
-  align-items:center;
-  gap:12px;
-}
-.logo {
-  width:43px;height:43px;
-  background:var(--gold);
-  color:var(--navy);
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  font-weight:bold;
-  font-size:17px;
-  border-radius:9px;
-}
-header h1 {
-  margin:0;
-  color:var(--gold);
-  font-size:21px;
-  letter-spacing:1px;
-}
-header p {margin:4px 0 0;color:#e5e7eb;font-size:12px}
-.container {max-width:1000px;margin:18px auto;padding:0 13px}
-.panel {
-  background:white;
-  border-radius:12px;
-  padding:16px;
-  margin-bottom:15px;
-  box-shadow:0 2px 8px #14243a0d;
-}
-h2 {font-size:17px;margin:0 0 14px;color:var(--navy)}
-h3 {font-size:15px;margin:14px 0 9px;color:var(--navy)}
-label {display:block;font-weight:bold;margin:10px 0 5px}
-input,select,textarea {
-  width:100%;
-  padding:10px;
-  border:1px solid #d5d9df;
-  border-radius:7px;
-  font-size:14px;
-  background:white;
-  color:var(--text);
-}
-button {
-  border:0;
-  border-radius:7px;
-  padding:10px 13px;
-  cursor:pointer;
-  font-size:13px;
-  font-weight:bold;
-  margin:4px 3px 4px 0;
-}
-.primary {background:var(--navy);color:white}
-.gold {background:var(--gold);color:var(--navy)}
-.success {background:#16834a;color:white}
-.danger {background:#c0392b;color:white}
-.secondary {background:#e9edf2;color:var(--navy)}
-.small {padding:7px 9px;font-size:12px}
-.grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.summary {
-  background:#f7f8fa;
-  border:1px solid var(--border);
-  padding:13px;
-  border-radius:9px;
-}
-.summary span {display:block;color:var(--muted);font-size:12px}
-.summary strong {display:block;font-size:19px;color:var(--navy);margin-top:6px}
-.tabs {display:flex;flex-wrap:wrap;gap:5px;margin-bottom:14px}
-.tabs button {background:#e8ecf1;color:var(--navy)}
-.tabs button.active {background:var(--navy);color:white}
-.section {display:none}
-.section.active {display:block}
-.table-wrap {overflow-x:auto}
-table {width:100%;border-collapse:collapse;min-width:580px}
-th,td {padding:9px 8px;border-bottom:1px solid var(--border);text-align:left;font-size:13px}
-th {background:#f1f3f6;color:var(--navy)}
-.right {text-align:right}
-.muted {color:var(--muted)}
-.notice {font-size:12px;color:var(--muted);line-height:1.5}
-footer {text-align:center;padding:18px;color:#7b8490;font-size:11px}
-@media(max-width:600px) {
-  header h1 {font-size:18px}
-  .container {padding:0 9px}
-  .panel {padding:13px}
-  .grid {gap:7px}
-  .summary strong {font-size:16px}
+:root{--navy:#14243a;--gold:#b58a3a;--bg:#f3f5f8;--ink:#202938;--muted:#718096;--line:#e3e8ef;--white:#fff;--red:#b42318;--green:#16804a}*{box-sizing:border-box}body{margin:0;background:var(--bg);font:14px/1.5 system-ui,-apple-system,Segoe UI,Arial,sans-serif;color:var(--ink)}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:9px;padding:9px 13px;background:var(--navy);color:#fff;font-weight:600}button.secondary{background:#e9edf3;color:var(--navy)}button.gold{background:var(--gold)}button.danger{background:#fff0ee;color:var(--red);border:1px solid #f2c7c2}button.small{padding:6px 9px;font-size:12px}.app{max-width:1200px;margin:auto;padding:18px}.top{display:flex;align-items:center;justify-content:space-between;gap:15px;background:var(--navy);color:white;padding:17px 20px;border-radius:16px}.brand{font-weight:900;letter-spacing:1.8px;color:#e4c47e;font-size:20px}.school-sub{color:#d8dfeb;font-size:12px}.nav{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0}.nav button{background:#e4e9f0;color:#34445a}.nav button.active{background:var(--navy);color:#fff}.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px;box-shadow:0 3px 12px #15263a08}.panel h2{font-size:17px;margin:0 0 14px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}.field{display:flex;flex-direction:column;gap:5px}.field label{font-size:12px;font-weight:700;color:#526174}.field input,.field select,.field textarea{width:100%;border:1px solid #cfd7e2;border-radius:8px;padding:10px;background:#fff;color:var(--ink);min-width:0}.field input:focus,.field select:focus{outline:2px solid #b58a3a55;border-color:var(--gold)}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}.stat{background:#fff;border:1px solid var(--line);border-radius:13px;padding:15px}.stat small{color:var(--muted)}.stat strong{display:block;font-size:22px;margin-top:4px}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:650px}th,td{padding:10px 9px;border-bottom:1px solid var(--line);text-align:left;font-size:13px;white-space:nowrap}th{background:#f7f8fa;color:#4d5b6d;font-size:11px;text-transform:uppercase;letter-spacing:.3px}td.num,th.num{text-align:right}.muted{color:var(--muted)}.pill{display:inline-block;border-radius:20px;padding:3px 8px;font-size:11px;background:#eef2f7}.positive{color:var(--green);font-weight:700}.negative{color:var(--red);font-weight:700}.empty{text-align:center;color:var(--muted);padding:24px}.hidden{display:none!important}.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}.section-head h2{margin:0}.notice{padding:11px 13px;border-radius:9px;background:#fff8e8;border:1px solid #f1dfb7;color:#72551d;margin-bottom:12px}.footer{font-size:11px;color:#777;font-style:italic;text-align:right;margin:22px 4px 4px}.footer b{color:var(--gold)}.modal-bg{position:fixed;inset:0;background:#101b2c88;display:flex;align-items:center;justify-content:center;padding:15px;z-index:20}.modal{background:#fff;border-radius:14px;padding:20px;width:min(560px,100%);max-height:90vh;overflow:auto}.modal h3{margin-top:0}.close{float:right;background:#edf0f4;color:#26364c}.qrbox{display:flex;justify-content:center;align-items:center;min-width:100px;min-height:100px;border:1px dashed #ccd3dd;border-radius:8px;padding:5px}.print-only{display:none}
+@media(max-width:650px){.app{padding:10px}.top{padding:14px;align-items:flex-start;flex-direction:column}.brand{font-size:18px}.panel{padding:13px}.nav button{font-size:12px;padding:8px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat strong{font-size:18px}}
+@page{size:A4;margin:13mm}
+@media print{body{background:#fff;color:#222}.app,.modal-bg{display:none!important}.print-only{display:block!important}.print-sheet{color:#222;font-family:Arial,sans-serif}.print-head{text-align:center;border-bottom:2px solid #b58a3a;padding-bottom:9px;margin-bottom:13px}.print-brand{font-size:17px;font-weight:bold;letter-spacing:1px;color:#b58a3a}.print-school{font-size:14px;font-weight:bold;color:#222;white-space:nowrap;transform-origin:center;overflow:hidden}.print-npsn{font-size:10px;color:#555}.print-address{font-size:10px;color:#777;font-style:italic}.print-title{text-align:center;font-size:14px;font-weight:bold;margin:12px 0}.print-ident{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin:10px 0}.ident-lines{font-size:10px;line-height:1.65}.ident-lines b{display:inline-block;width:85px}.print-qr{width:88px;height:88px}.print-sheet table{min-width:0;width:100%;border-collapse:collapse}.print-sheet th,.print-sheet td{font-size:9px;padding:6px 5px;border:1px solid #d8dde4;white-space:normal}.print-sheet th{background:#f4f5f7!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}.summary{margin:12px 0 10px auto;width:260px;background:#f7f4ed;padding:9px 12px;border-radius:5px;font-size:10px;-webkit-print-color-adjust:exact;print-color-adjust:exact}.summary div{display:flex;justify-content:space-between;padding:3px 0}.summary .balance{border-top:1px solid #d9c69e;margin-top:4px;padding-top:7px;color:#b58a3a;font-size:12px;font-weight:bold}.signatures{display:flex;justify-content:space-between;text-align:center;margin-top:35px;font-size:10px}.signatures>div{width:42%}.sign-space{height:48px}.print-foot{font-size:9px;text-align:right;color:#777;font-style:italic;margin-top:18px}.print-foot b{color:#b58a3a}.print-meta{font-size:10px;margin:5px 0}.print-summary-wide{display:flex;gap:20px;font-size:10px;margin:8px 0}
 }
 </style>
 </head>
-
 <body>
-
-<header>
-  <div class="logo">CC</div>
-  <div>
-    <h1>CASWARI COIN</h1>
-    <p>Aplikasi Tabungan Siswa</p>
-  </div>
-</header>
-
-<div class="container">
-
-  <div class="panel">
-    <h2>Ringkasan Tabungan</h2>
-    <div class="grid">
-      <div class="summary">
-        <span>Jumlah Siswa</span>
-        <strong id="jumlahSiswa">0</strong>
-      </div>
-      <div class="summary">
-        <span>Total Saldo</span>
-        <strong id="totalSaldo">Rp0</strong>
-      </div>
-    </div>
-  </div>
-
-  <div class="panel">
-    <div class="tabs">
-      <button class="active" onclick="bukaMenu('dashboard',this)">Beranda</button>
-      <button onclick="bukaMenu('sekolah',this)">Identitas Sekolah</button>
-      <button onclick="bukaMenu('siswa',this)">Data Siswa</button>
-      <button onclick="bukaMenu('transaksi',this)">Transaksi</button>
-      <button onclick="bukaMenu('tabungan',this)">Daftar Tabungan</button>
-      <button onclick="bukaMenu('riwayat',this)">Riwayat</button>
-      <button onclick="bukaMenu('buku',this)">Buku Tabungan</button>
-      <button onclick="bukaMenu('backup',this)">Backup Data</button>
-    </div>
-
-    <div id="dashboard" class="section active">
-      <h2>Beranda</h2>
-      <p>Selamat datang di aplikasi <b>CASWARI COIN</b>.</p>
-      <p class="notice">Gunakan menu di atas untuk mengelola data siswa, transaksi setoran, penarikan, dan laporan tabungan.</p>
-    </div>
-
-    <div id="sekolah" class="section">
-      <h2>Identitas Sekolah</h2>
-      <label>Nama Sekolah</label>
-      <input id="namaSekolah" placeholder="Nama sekolah">
-      <label>Alamat Sekolah</label>
-      <input id="alamatSekolah" placeholder="Alamat sekolah">
-      <label>Nama Pengelola / Guru</label>
-      <input id="namaGuru" placeholder="Nama pengelola">
-      <label>Jabatan</label>
-      <input id="jabatanGuru" placeholder="Jabatan">
-      <label>Nama Kepala Sekolah</label>
-      <input id="namaKepala" placeholder="Nama kepala sekolah">
-      <button class="primary" onclick="simpanSekolah()">Simpan Identitas</button>
-    </div>
-
-    <div id="siswa" class="section">
-      <h2>Data Siswa</h2>
-      <input type="hidden" id="editSiswaId">
-      <label>Nama Siswa</label>
-      <input id="inputNama" placeholder="Nama lengkap siswa">
-      <label>Kelas</label>
-      <select id="inputKelas">
-        <option value="">Pilih Kelas</option>
-        <option>Kelas 1</option><option>Kelas 2</option>
-        <option>Kelas 3</option><option>Kelas 4</option>
-        <option>Kelas 5</option><option>Kelas 6</option>
-      </select>
-      <button class="primary" onclick="simpanSiswa()">Simpan Siswa</button>
-      <button class="secondary" onclick="resetFormSiswa()">Batal</button>
-      <h3>Daftar Siswa</h3>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>No</th><th>Nama</th><th>Kelas</th><th>Saldo</th><th>Aksi</th></tr></thead>
-          <tbody id="tabelSiswa"></tbody>
-        </table>
-      </div>
-    </div>
-
-    <div id="transaksi" class="section">
-      <h2>Transaksi Tabungan</h2>
-      <label>Nama Siswa</label>
-      <select id="transSiswa"></select>
-      <label>Jenis Transaksi</label>
-      <select id="transJenis">
-        <option value="Setoran">Setoran</option>
-        <option value="Penarikan">Penarikan</option>
-      </select>
-      <label>Jumlah (Rp)</label>
-      <input type="number" id="transJumlah" min="1" placeholder="Masukkan jumlah">
-      <label>Tanggal</label>
-      <input type="date" id="transTanggal">
-      <label>Waktu</label>
-      <input type="time" id="transWaktu">
-      <button class="primary" onclick="simpanTransaksi()">Simpan Transaksi</button>
-    </div>
-
-    <div id="tabungan" class="section">
-      <h2>Daftar Tabungan Siswa</h2>
-      <label>Filter Kelas</label>
-      <select id="filterKelasTabungan" onchange="tampilkanTabungan()">
-        <option value="">Semua Kelas</option>
-        <option>Kelas 1</option><option>Kelas 2</option>
-        <option>Kelas 3</option><option>Kelas 4</option>
-        <option>Kelas 5</option><option>Kelas 6</option>
-      </select>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>No</th><th>Nama Siswa</th><th>Kelas</th><th>Saldo</th></tr></thead>
-          <tbody id="tabelTabungan"></tbody>
-        </table>
-      </div>
-      <button class="gold" onclick="cetakKelas()">Cetak Laporan Per Kelas</button>
-    </div>
-
-    <div id="riwayat" class="section">
-      <h2>Riwayat Transaksi</h2>
-      <div class="grid">
-        <div>
-          <label>Dari Tanggal</label>
-          <input type="date" id="filterDari" onchange="tampilkanRiwayat()">
-        </div>
-        <div>
-          <label>Sampai Tanggal</label>
-          <input type="date" id="filterSampai" onchange="tampilkanRiwayat()">
-        </div>
-      </div>
-      <label>Jenis Transaksi</label>
-      <select id="filterJenis" onchange="tampilkanRiwayat()">
-        <option value="">Semua Transaksi</option>
-        <option>Setoran</option>
-        <option>Penarikan</option>
-      </select>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>No</th><th>Tanggal</th><th>Nama</th>
-              <th>Jenis</th><th>Jumlah</th><th>Aksi</th>
-            </tr>
-          </thead>
-          <tbody id="tabelRiwayat"></tbody>
-        </table>
-      </div>
-      <button class="gold" onclick="cetakRiwayat()">Cetak Riwayat</button>
-    </div>
-
-    <div id="buku" class="section">
-      <h2>Buku Tabungan Siswa</h2>
-      <label>Pilih Siswa</label>
-      <select id="bukuSiswa" onchange="tampilkanBuku()"></select>
-      <div id="isiBuku"></div>
-      <button class="gold" onclick="cetakBuku()">Cetak Buku Tabungan</button>
-    </div>
-
-    <div id="backup" class="section">
-      <h2>Backup dan Restore Data</h2>
-      <p class="notice">Simpan salinan data secara berkala agar data tabungan tetap aman.</p>
-      <button class="primary" onclick="backupData()">Download Backup Data</button>
-      <label>Restore Data dari File</label>
-      <input type="file" id="fileRestore" accept=".json,application/json">
-      <button class="danger" onclick="restoreData()">Pulihkan Data</button>
-    </div>
-
-  </div>
+<div class="app">
+ <header class="top"><div><div class="brand">CASWARI COIN</div><div class="school-sub" id="headerSchool">Aplikasi Tabungan Siswa</div></div><div class="school-sub">CASWARI COIN BASIC</div></header>
+ <nav class="nav" id="nav">
+  <button class="active" data-page="dashboard">Beranda</button><button data-page="students">Data Siswa</button><button data-page="transactions">Transaksi</button><button data-page="history">Riwayat</button><button data-page="reports">Laporan & Cetak</button><button data-page="settings">Pengaturan</button>
+ </nav>
+ <main>
+  <section id="page-dashboard">
+   <div id="setupNotice" class="notice hidden">Selamat datang. Lengkapi pengaturan sekolah dan pilih jenjang pendidikan terlebih dahulu sebelum memasukkan data siswa.</div>
+   <div class="stats"><div class="stat"><small>Jumlah Siswa Aktif</small><strong id="statStudents">0</strong></div><div class="stat"><small>Total Setoran</small><strong id="statDeposits">Rp0</strong></div><div class="stat"><small>Total Penarikan</small><strong id="statWithdrawals">Rp0</strong></div><div class="stat"><small>Total Saldo Tabungan</small><strong id="statBalance">Rp0</strong></div></div>
+   <div class="panel" style="margin-top:14px"><div class="section-head"><h2>Transaksi Terbaru</h2><button class="small" onclick="showPage('history')">Lihat Semua</button></div><div id="recentTransactions"></div></div>
+   <div class="panel"><h2>Informasi Aplikasi</h2><p class="muted">CASWARI COIN BASIC menyimpan data pada perangkat ini. Lakukan backup secara berkala melalui menu Pengaturan agar data dapat dipindahkan atau dipulihkan.</p></div>
+  </section>
+  <section id="page-students" class="hidden">
+   <div class="panel"><div class="section-head"><h2>Data Siswa</h2><button onclick="openStudent()">+ Tambah Siswa</button></div><div class="grid"><div class="field"><label>Cari nama siswa</label><input id="studentSearch" placeholder="Ketik nama atau NIS/NISN..." oninput="renderStudents()"></div><div class="field"><label>Filter kelas</label><select id="studentClassFilter" onchange="renderStudents()"></select></div></div><div id="studentTable" class="table-wrap" style="margin-top:13px"></div></div>
+  </section>
+  <section id="page-transactions" class="hidden">
+   <div class="panel"><h2>Input Transaksi Tabungan</h2><div class="grid"><div class="field"><label>Jenis transaksi</label><select id="txType"><option value="setoran">Setoran</option><option value="penarikan">Penarikan</option></select></div><div class="field"><label>Pilih kelas</label><select id="txClass" onchange="fillStudentOptions('txStudent','txClass')"></select></div><div class="field"><label>Nama siswa</label><select id="txStudent"><option value="">Pilih kelas terlebih dahulu</option></select></div><div class="field"><label>Jumlah (Rp)</label><input id="txAmount" type="number" min="1" step="1" placeholder="Contoh: 10000"></div><div class="field"><label>Tanggal</label><input id="txDate" type="date"></div><div class="field"><label>Waktu</label><input id="txTime" type="time"></div><div class="field"><label>Keterangan (opsional)</label><input id="txNote" placeholder="Contoh: Tabungan harian"></div></div><div class="actions"><button onclick="saveTransaction()">Simpan Transaksi</button><button class="secondary" onclick="resetTxForm()">Bersihkan</button></div><p class="muted" style="font-size:12px;margin-bottom:0">Nomor transaksi dibuat otomatis, misalnya TRX-0001. Nomor yang sudah terpakai tidak digunakan kembali.</p></div>
+  </section>
+  <section id="page-history" class="hidden">
+   <div class="panel"><div class="section-head"><h2>Riwayat Transaksi</h2><button class="gold" onclick="printHistory()">Cetak Riwayat</button></div><div class="grid"><div class="field"><label>Dari tanggal</label><input type="date" id="filterFrom" onchange="renderHistory()"></div><div class="field"><label>Sampai tanggal</label><input type="date" id="filterTo" onchange="renderHistory()"></div><div class="field"><label>Jenis transaksi</label><select id="filterType" onchange="renderHistory()"><option value="">Semua</option><option value="setoran">Setoran</option><option value="penarikan">Penarikan</option></select></div><div class="field"><label>Kelas</label><select id="filterClass" onchange="renderHistory()"></select></div><div class="field"><label>Cari siswa</label><input id="filterName" placeholder="Nama siswa..." oninput="renderHistory()"></div></div><div id="historySummary" class="stats" style="margin-top:13px"></div><div id="historyTable" class="table-wrap" style="margin-top:13px"></div></div>
+  </section>
+  <section id="page-reports" class="hidden">
+   <div class="panel"><h2>Laporan & Cetak</h2><div class="grid"><div class="field"><label>Jenis laporan</label><select id="reportType" onchange="toggleReportControls()"><option value="class">Buku Tabungan per Kelas</option><option value="student">Buku Tabungan per Siswa</option></select></div><div class="field" id="reportClassWrap"><label>Pilih kelas</label><select id="reportClass"></select></div><div class="field hidden" id="reportStudentWrap"><label>Pilih kelas siswa</label><select id="reportStudentClass" onchange="fillStudentOptions('reportStudent','reportStudentClass')"></select></div><div class="field hidden" id="reportStudentPickWrap"><label>Pilih siswa</label><select id="reportStudent"></select></div></div><div class="actions"><button class="gold" onclick="printReport()">Cetak Laporan</button></div><p class="muted" style="font-size:12px">Laporan memuat identitas sekolah, NPSN, alamat, QR siswa (untuk laporan individu), rekap saldo, serta ruang tanda tangan.</p></div>
+  </section>
+  <section id="page-settings" class="hidden">
+   <div class="panel"><h2>Identitas Sekolah</h2><div class="grid"><div class="field"><label>Jenjang pendidikan *</label><select id="setLevel"><option value="">Pilih jenjang pendidikan</option><option value="tk">TK / RA</option><option value="sd">SD / MI</option><option value="smp">SMP / MTs</option><option value="sma">SMA / MA / SMK</option></select></div><div class="field"><label>Nama sekolah *</label><input id="setSchool" placeholder="Nama satuan pendidikan"></div><div class="field"><label>NPSN sekolah (opsional)</label><input id="setNpsn" placeholder="NPSN"></div><div class="field"><label>Alamat sekolah (opsional)</label><input id="setAddress" placeholder="Alamat sekolah"></div><div class="field"><label>Nama kepala sekolah</label><input id="setPrincipal" placeholder="Nama kepala sekolah"></div><div class="field"><label>Nama bendahara tabungan</label><input id="setTreasurer" placeholder="Nama bendahara"></div><div class="field"><label>Jabatan penanggung jawab</label><input id="setPosition" placeholder="Contoh: Bendahara Tabungan"></div></div><div class="actions"><button onclick="saveSettings()">Simpan Identitas</button></div><p class="muted" style="font-size:12px">Jenjang menentukan pilihan kelompok/kelas. Jika jenjang diubah setelah data siswa dibuat, periksa kembali kelas siswa dan pengaturan guru.</p></div>
+   <div class="panel"><h2>Pengaturan Kelas & Guru Penanggung Jawab</h2><div id="classTeacherSettings"></div><div class="actions"><button class="secondary" onclick="saveTeachers()">Simpan Guru Kelas</button></div></div>
+   <div class="panel"><h2>Backup & Pemulihan Data</h2><p class="muted">Backup menyimpan identitas sekolah, siswa, kelas, guru, transaksi, dan nomor transaksi berikutnya dalam berkas JSON.</p><div class="actions"><button onclick="backupData()">Unduh Backup JSON</button><label class="field" style="max-width:280px"><span style="font-weight:700;font-size:12px">Pulihkan dari file JSON</span><input type="file" id="restoreFile" accept="application/json,.json" onchange="restoreData(event)"></label></div></div>
+  </section>
+ </main>
+ <footer class="footer"><b>CASWARI COIN</b> <span style="color:#555">|</span> <span id="footerSchool">Nama Sekolah</span></footer>
 </div>
-
-<footer>CASWARI COIN</footer>
-
+<div id="modalRoot"></div><div id="printRoot" class="print-only"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
-const KEY = "caswariCoinDataV1";
-
-let data = {
-  siswa: [],
-  transaksi: [],
-  pengaturan: {
-    sekolah:"",
-    alamat:"",
-    guru:"",
-    jabatan:"",
-    kepala:""
-  }
-};
-
-function muatData() {
-  try {
-    const tersimpan = localStorage.getItem(KEY);
-    if (tersimpan) {
-      const parsed = JSON.parse(tersimpan);
-      data = {
-        siswa: Array.isArray(parsed.siswa) ? parsed.siswa : [],
-        transaksi: Array.isArray(parsed.transaksi) ? parsed.transaksi : [],
-        pengaturan: {...data.pengaturan,...(parsed.pengaturan || {})}
-      };
-    }
-  } catch(e) {
-    alert("Data tersimpan tidak dapat dibaca.");
-  }
-}
-
-function simpanData() {
-  localStorage.setItem(KEY, JSON.stringify(data));
-  renderSemua();
-}
-
-function rupiah(angka) {
-  return "Rp" + Number(angka || 0).toLocaleString("id-ID");
-}
-
-function escapeHTML(value) {
-  return String(value ?? "").replace(/[&<>"']/g, c => ({
-    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-  })[c]);
-}
-
-function saldo(id) {
-  return data.transaksi.reduce((total,t) => {
-    if (t.siswaId !== id) return total;
-    return total + (t.jenis === "Setoran" ? Number(t.jumlah) : -Number(t.jumlah));
-  },0);
-}
-
-function totalSaldoSemua() {
-  return data.siswa.reduce((total,s) => total + saldo(s.id),0);
-}
-
-function bukaMenu(id, tombol) {
-  document.querySelectorAll(".section").forEach(el => el.classList.remove("active"));
-  document.querySelectorAll(".tabs button").forEach(el => el.classList.remove("active"));
-  document.getElementById(id).classList.add("active");
-  if (tombol) tombol.classList.add("active");
-  renderSemua();
-}
-
-function renderSemua() {
-  document.getElementById("jumlahSiswa").textContent = data.siswa.length;
-  document.getElementById("totalSaldo").textContent = rupiah(totalSaldoSemua());
-  tampilkanSiswa();
-  isiPilihanSiswa();
-  tampilkanTabungan();
-  tampilkanRiwayat();
-  tampilkanBuku();
-  isiPengaturan();
-}
-
-function simpanSekolah() {
-  data.pengaturan = {
-    sekolah:document.getElementById("namaSekolah").value.trim(),
-    alamat:document.getElementById("alamatSekolah").value.trim(),
-    guru:document.getElementById("namaGuru").value.trim(),
-    jabatan:document.getElementById("jabatanGuru").value.trim(),
-    kepala:document.getElementById("namaKepala").value.trim()
-  };
-  simpanData();
-  alert("Identitas sekolah berhasil disimpan.");
-}
-
-function isiPengaturan() {
-  const p = data.pengaturan;
-  document.getElementById("namaSekolah").value = p.sekolah || "";
-  document.getElementById("alamatSekolah").value = p.alamat || "";
-  document.getElementById("namaGuru").value = p.guru || "";
-  document.getElementById("jabatanGuru").value = p.jabatan || "";
-  document.getElementById("namaKepala").value = p.kepala || "";
-}
-
-function resetFormSiswa() {
-  document.getElementById("editSiswaId").value = "";
-  document.getElementById("inputNama").value = "";
-  document.getElementById("inputKelas").value = "";
-}
-
-function simpanSiswa() {
-  const id = document.getElementById("editSiswaId").value;
-  const nama = document.getElementById("inputNama").value.trim();
-  const kelas = document.getElementById("inputKelas").value;
-  if (!nama || !kelas) return alert("Nama dan kelas wajib diisi.");
-
-  if (id) {
-    const siswa = data.siswa.find(s => s.id === id);
-    if (siswa) {
-      siswa.nama = nama;
-      siswa.kelas = kelas;
-      data.transaksi.forEach(t => {
-        if (t.siswaId === id) {
-          t.nama = nama;
-          t.kelas = kelas;
-        }
-      });
-    }
-  } else {
-    data.siswa.push({
-      id:"S" + Date.now() + Math.random().toString(16).slice(2,6),
-      nama,kelas
-    });
-  }
-  resetFormSiswa();
-  simpanData();
-}
-
-function editSiswa(id) {
-  const s = data.siswa.find(x => x.id === id);
-  if (!s) return;
-  document.getElementById("editSiswaId").value = s.id;
-  document.getElementById("inputNama").value = s.nama;
-  document.getElementById("inputKelas").value = s.kelas;
-  document.getElementById("inputNama").focus();
-}
-
-function hapusSiswa(id) {
-  if (data.transaksi.some(t => t.siswaId === id)) {
-    return alert("Siswa masih memiliki riwayat transaksi. Hapus atau sesuaikan transaksinya terlebih dahulu.");
-  }
-  if (!confirm("Hapus data siswa ini?")) return;
-  data.siswa = data.siswa.filter(s => s.id !== id);
-  simpanData();
-}
-
-function tampilkanSiswa() {
-  const tbody = document.getElementById("tabelSiswa");
-  tbody.innerHTML = data.siswa.map((s,i) => `
-    <tr>
-      <td>${i+1}</td>
-      <td>${escapeHTML(s.nama)}</td>
-      <td>${escapeHTML(s.kelas)}</td>
-      <td>${rupiah(saldo(s.id))}</td>
-      <td>
-        <button class="secondary small" onclick="editSiswa('${s.id}')">Edit</button>
-        <button class="danger small" onclick="hapusSiswa('${s.id}')">Hapus</button>
-      </td>
-    </tr>`).join("") || `<tr><td colspan="5">Belum ada data siswa.</td></tr>`;
-}
-
-function isiPilihanSiswa() {
-  const opsi = `<option value="">Pilih Siswa</option>` +
-    data.siswa.map(s => `<option value="${s.id}">${escapeHTML(s.nama)} - ${escapeHTML(s.kelas)}</option>`).join("");
-  document.getElementById("transSiswa").innerHTML = opsi;
-  const pilihan = document.getElementById("bukuSiswa");
-  const nilaiLama = pilihan.value;
-  pilihan.innerHTML = opsi;
-  if (data.siswa.some(s => s.id === nilaiLama)) pilihan.value = nilaiLama;
-}
-
-function simpanTransaksi() {
-  const siswaId = document.getElementById("transSiswa").value;
-  const jenis = document.getElementById("transJenis").value;
-  const jumlah = Number(document.getElementById("transJumlah").value);
-  const tanggal = document.getElementById("transTanggal").value;
-  const waktu = document.getElementById("transWaktu").value;
-  const siswa = data.siswa.find(s => s.id === siswaId);
-
-  if (!siswa) return alert("Pilih siswa terlebih dahulu.");
-  if (!Number.isFinite(jumlah) || jumlah <= 0) return alert("Jumlah harus lebih dari nol.");
-  if (!tanggal) return alert("Tanggal transaksi wajib diisi.");
-  if (jenis === "Penarikan" && jumlah > saldo(siswaId)) {
-    return alert("Saldo siswa tidak mencukupi.");
-  }
-
-  data.transaksi.push({
-    id:"T" + Date.now() + Math.random().toString(16).slice(2,6),
-    siswaId,nama:siswa.nama,kelas:siswa.kelas,
-    jenis,jumlah,tanggal,waktu:waktu || ""
-  });
-
-  document.getElementById("transJumlah").value = "";
-  simpanData();
-  alert("Transaksi berhasil disimpan.");
-}
-
-function transaksiTerfilter() {
-  const dari = document.getElementById("filterDari").value;
-  const sampai = document.getElementById("filterSampai").value;
-  const jenis = document.getElementById("filterJenis").value;
-
-  return data.transaksi.filter(t =>
-    (!dari || t.tanggal >= dari) &&
-    (!sampai || t.tanggal <= sampai) &&
-    (!jenis || t.jenis === jenis)
-  ).sort((a,b) => (b.tanggal + (b.waktu || "")).localeCompare(a.tanggal + (a.waktu || "")));
-}
-
-function tampilkanRiwayat() {
-  const tbody = document.getElementById("tabelRiwayat");
-  const daftar = transaksiTerfilter();
-  tbody.innerHTML = daftar.map((t,i) => `
-    <tr>
-      <td>${i+1}</td>
-      <td>${escapeHTML(t.tanggal)}</td>
-      <td>${escapeHTML(t.nama)}</td>
-      <td>${escapeHTML(t.jenis)}</td>
-      <td>${rupiah(t.jumlah)}</td>
-      <td>
-        <button class="secondary small" onclick="editTransaksi('${t.id}')">Edit</button>
-        <button class="danger small" onclick="hapusTransaksi('${t.id}')">Hapus</button>
-      </td>
-    </tr>`).join("") || `<tr><td colspan="6">Belum ada transaksi.</td></tr>`;
-}
-
-function editTransaksi(id) {
-  const t = data.transaksi.find(x => x.id === id);
-  if (!t) return;
-
-  const pilihanSiswa = data.siswa.map(s =>
-    `<option value="${escapeHTML(s.id)}" ${s.id === t.siswaId ? "selected" : ""}>${escapeHTML(s.nama)} - ${escapeHTML(s.kelas)}</option>`
-  ).join("");
-
-  const html = `
-    <label>Nama Siswa</label>
-    <select id="editTransSiswa">${pilihanSiswa}</select>
-    <label>Jenis Transaksi</label>
-    <select id="editTransJenis">
-      <option ${t.jenis === "Setoran" ? "selected" : ""}>Setoran</option>
-      <option ${t.jenis === "Penarikan" ? "selected" : ""}>Penarikan</option>
-    </select>
-    <label>Jumlah</label>
-    <input id="editTransJumlah" type="number" min="1" value="${Number(t.jumlah)}">
-    <label>Tanggal</label>
-    <input id="editTransTanggal" type="date" value="${escapeHTML(t.tanggal)}">
-    <label>Waktu</label>
-    <input id="editTransWaktu" type="time" value="${escapeHTML(t.waktu || "")}">
-  `;
-
-  const wadah = document.createElement("div");
-  wadah.innerHTML = html;
-  const dialog = document.createElement("dialog");
-  dialog.style.cssText = "border:0;border-radius:12px;padding:20px;width:min(420px,92vw);max-height:85vh;overflow:auto;box-shadow:0 10px 40px #0005";
-  dialog.innerHTML = `
-    <h2>Edit Transaksi</h2>
-    <div id="formEditTransaksi"></div>
-    <button class="primary" id="simpanEditTransaksi">Simpan Perubahan</button>
-    <button class="secondary" id="batalEditTransaksi">Batal</button>
-  `;
-  dialog.querySelector("#formEditTransaksi").appendChild(wadah);
-  document.body.appendChild(dialog);
-  dialog.showModal();
-
-  dialog.querySelector("#batalEditTransaksi").onclick = () => dialog.close();
-
-  dialog.querySelector("#simpanEditTransaksi").onclick = () => {
-    const siswaId = dialog.querySelector("#editTransSiswa").value;
-    const jenis = dialog.querySelector("#editTransJenis").value;
-    const jumlah = Number(dialog.querySelector("#editTransJumlah").value);
-    const tanggal = dialog.querySelector("#editTransTanggal").value;
-    const waktu = dialog.querySelector("#editTransWaktu").value;
-    const siswa = data.siswa.find(s => s.id === siswaId);
-
-    if (!siswa) return alert("Pilih siswa.");
-    if (!Number.isFinite(jumlah) || jumlah <= 0) return alert("Jumlah harus lebih dari nol.");
-    if (!tanggal) return alert("Tanggal wajib diisi.");
-
-    // Saldo dihitung tanpa memasukkan transaksi yang sedang diedit.
-    const saldoTujuan = data.transaksi.reduce((total,x) => {
-      if (x.id === id || x.siswaId !== siswaId) return total;
-      return total + (x.jenis === "Setoran" ? Number(x.jumlah) : -Number(x.jumlah));
-    },0);
-
-    if (jenis === "Penarikan" && jumlah > saldoTujuan) {
-      return alert("Saldo siswa tujuan tidak mencukupi untuk penarikan ini.");
-    }
-
-    t.siswaId = siswaId;
-    t.nama = siswa.nama;
-    t.kelas = siswa.kelas;
-    t.jenis = jenis;
-    t.jumlah = jumlah;
-    t.tanggal = tanggal;
-    t.waktu = waktu;
-
-    dialog.close();
-    dialog.remove();
-    simpanData();
-    alert("Transaksi berhasil diperbarui.");
-  };
-
-  dialog.addEventListener("close", () => dialog.remove(), {once:true});
-}
-
-function hapusTransaksi(id) {
-  const t = data.transaksi.find(x => x.id === id);
-  if (!t) return;
-  if (!confirm(`Hapus transaksi ${t.jenis} ${rupiah(t.jumlah)} atas nama ${t.nama}? Saldo akan dihitung ulang.`)) return;
-  data.transaksi = data.transaksi.filter(x => x.id !== id);
-  simpanData();
-  alert("Transaksi berhasil dihapus.");
-}
-
-function tampilkanTabungan() {
-  const kelas = document.getElementById("filterKelasTabungan").value;
-  const daftar = data.siswa.filter(s => !kelas || s.kelas === kelas);
-  document.getElementById("tabelTabungan").innerHTML =
-    daftar.map((s,i) => `
-      <tr>
-        <td>${i+1}</td><td>${escapeHTML(s.nama)}</td>
-        <td>${escapeHTML(s.kelas)}</td><td>${rupiah(saldo(s.id))}</td>
-      </tr>`).join("") ||
-    `<tr><td colspan="4">Belum ada data siswa.</td></tr>`;
-}
-
-function tampilkanBuku() {
-  const id = document.getElementById("bukuSiswa").value;
-  const s = data.siswa.find(x => x.id === id);
-  const wadah = document.getElementById("isiBuku");
-  if (!s) {
-    wadah.innerHTML = "";
-    return;
-  }
-  const daftar = data.transaksi.filter(t => t.siswaId === id)
-    .sort((a,b) => (a.tanggal + (a.waktu || "")).localeCompare(b.tanggal + (b.waktu || "")));
-
-  let berjalan = 0;
-  const rows = daftar.map((t,i) => {
-    berjalan += t.jenis === "Setoran" ? Number(t.jumlah) : -Number(t.jumlah);
-    return `<tr><td>${i+1}</td><td>${escapeHTML(t.tanggal)}</td>
-      <td>${escapeHTML(t.jenis)}</td><td>${t.jenis === "Setoran" ? rupiah(t.jumlah) : "-"}</td>
-      <td>${t.jenis === "Penarikan" ? rupiah(t.jumlah) : "-"}</td>
-      <td>${rupiah(berjalan)}</td></tr>`;
-  }).join("");
-
-  wadah.innerHTML = `
-    <div class="summary" style="margin:12px 0">
-      <span>Identitas Siswa</span>
-      <strong>${escapeHTML(s.nama)}</strong>
-      <span>${escapeHTML(s.kelas)}</span>
-      <span>Saldo saat ini: <b>${rupiah(saldo(id))}</b></span>
-    </div>
-    <div class="table-wrap"><table>
-      <thead><tr><th>No</th><th>Tanggal</th><th>Jenis</th><th>Setoran</th><th>Penarikan</th><th>Saldo</th></tr></thead>
-      <tbody>${rows || `<tr><td colspan="6">Belum ada transaksi.</td></tr>`}</tbody>
-    </table></div>`;
-}
-
-function identitasCetak() {
-  const p = data.pengaturan;
-  return `
-    <div class="kop">
-      <h2>${escapeHTML(p.sekolah || "Nama Sekolah")}</h2>
-      <p><i>${escapeHTML(p.alamat || "")}</i></p>
-    </div>`;
-}
-
-function cetakDokumen(judul, isi) {
-  const win = window.open("", "_blank");
-  if (!win) return alert("Izinkan pop-up agar dokumen dapat dicetak.");
-  win.document.write(`<!DOCTYPE html>
-  <html lang="id"><head><meta charset="UTF-8">
-  <title>${escapeHTML(judul)}</title>
-  <style>
-    body{font-family:Arial,sans-serif;color:#263445;padding:25px;font-size:12px}
-    .kop{text-align:center;border-bottom:3px solid #14243a;padding-bottom:12px;margin-bottom:20px}
-    .kop h2{color:#14243a;font-size:18px;margin:0 0 5px}
-    .kop p{margin:4px 0;color:#555}
-    h2.judul{text-align:center;color:#14243a;font-size:17px;margin:20px 0}
-    table{width:100%;border-collapse:collapse;margin-top:12px}
-    th,td{border:1px solid #d8dce2;padding:8px;text-align:left}
-    th{background:#14243a;color:white}
-    .rekap{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}
-    .kotak{background:#f7f4ed;border:1px solid #e2d6b9;border-radius:7px;padding:12px}
-    .kotak span{display:block;color:#6b6252;font-size:11px}
-    .kotak strong{display:block;color:#14243a;font-size:15px;margin-top:7px}
-    .saldo-utama{border:2px solid #d8b66a;background:#fbf8f0}
-    .saldo-utama strong{font-size:19px;color:#14243a}
-    .ttd{margin-top:45px;display:flex;justify-content:space-between;text-align:center}
-    .ttd div{width:220px}
-    .kanan{text-align:right}
-    @media print{body{padding:0}.no-print{display:none}}
-  </style></head><body>
-  ${isi}
-  <script>window.onload=function(){setTimeout(function(){window.print()},400)}<\/script>
-  </body></html>`);
-  win.document.close();
-}
-
-function cetakRiwayat() {
-  const daftar = transaksiTerfilter();
-  const setoran = daftar.filter(t => t.jenis === "Setoran")
-    .reduce((a,t) => a + Number(t.jumlah),0);
-  const penarikan = daftar.filter(t => t.jenis === "Penarikan")
-    .reduce((a,t) => a + Number(t.jumlah),0);
-  const totalSaldo = totalSaldoSemua();
-
-  const rows = daftar.map((t,i) => `
-    <tr><td>${i+1}</td><td>${escapeHTML(t.tanggal)}</td>
-    <td>${escapeHTML(t.waktu || "-")}</td><td>${escapeHTML(t.nama)}</td>
-    <td>${escapeHTML(t.kelas)}</td><td>${escapeHTML(t.jenis)}</td>
-    <td>${rupiah(t.jumlah)}</td></tr>`).join("");
-
-  const isi = `
-    ${identitasCetak()}
-    <h2 class="judul">LAPORAN RIWAYAT TRANSAKSI TABUNGAN</h2>
-    <p>Periode: ${escapeHTML(document.getElementById("filterDari").value || "Semua tanggal")}
-      s.d. ${escapeHTML(document.getElementById("filterSampai").value || "Semua tanggal")}</p>
-    <div class="rekap">
-      <div class="kotak"><span>Total Setoran (sesuai filter)</span><strong>${rupiah(setoran)}</strong></div>
-      <div class="kotak"><span>Total Penarikan (sesuai filter)</span><strong>${rupiah(penarikan)}</strong></div>
-      <div class="kotak saldo-utama"><span>Total Saldo Terkini Seluruh Siswa</span><strong>${rupiah(totalSaldo)}</strong></div>
-    </div>
-    <table><thead><tr><th>No</th><th>Tanggal</th><th>Waktu</th><th>Nama Siswa</th><th>Kelas</th><th>Jenis</th><th>Jumlah</th></tr></thead>
-    <tbody>${rows || `<tr><td colspan="7">Tidak ada transaksi pada periode ini.</td></tr>`}</tbody></table>
-    <div class="ttd">
-      <div>Mengetahui,<br>Kepala Sekolah<br><br><br><br><b>${escapeHTML(data.pengaturan.kepala || "........................")}</b></div>
-      <div>Pengelola Tabungan<br><br><br><br><br><b>${escapeHTML(data.pengaturan.guru || "........................")}</b></div>
-    </div>`;
-  cetakDokumen("Riwayat Transaksi",isi);
-}
-
-function cetakKelas() {
-  const kelas = document.getElementById("filterKelasTabungan").value;
-  if (!kelas) return alert("Pilih kelas terlebih dahulu.");
-  const daftar = data.siswa.filter(s => s.kelas === kelas);
-  const rows = daftar.map((s,i) => `
-    <tr><td>${i+1}</td><td>${escapeHTML(s.nama)}</td>
-    <td>${escapeHTML(s.kelas)}</td><td>${rupiah(saldo(s.id))}</td></tr>`).join("");
-  const total = daftar.reduce((a,s) => a + saldo(s.id),0);
-  cetakDokumen("Laporan Tabungan",`
-    ${identitasCetak()}
-    <h2 class="judul">LAPORAN TABUNGAN ${escapeHTML(kelas.toUpperCase())}</h2>
-    <table><thead><tr><th>No</th><th>Nama Siswa</th><th>Kelas</th><th>Saldo</th></tr></thead>
-    <tbody>${rows || `<tr><td colspan="4">Belum ada siswa.</td></tr>`}</tbody></table>
-    <h3>Total Saldo Kelas: ${rupiah(total)}</h3>
-    <div class="ttd">
-      <div>Mengetahui,<br>Kepala Sekolah<br><br><br><br><b>${escapeHTML(data.pengaturan.kepala || "........................")}</b></div>
-      <div>Pengelola Tabungan<br><br><br><br><br><b>${escapeHTML(data.pengaturan.guru || "........................")}</b></div>
-    </div>`);
-}
-
-function cetakBuku() {
-  const id = document.getElementById("bukuSiswa").value;
-  const s = data.siswa.find(x => x.id === id);
-  if (!s) return alert("Pilih siswa terlebih dahulu.");
-
-  const daftar = data.transaksi.filter(t => t.siswaId === id)
-    .sort((a,b) => (a.tanggal + (a.waktu || "")).localeCompare(b.tanggal + (b.waktu || "")));
-  let berjalan = 0;
-  const rows = daftar.map((t,i) => {
-    berjalan += t.jenis === "Setoran" ? Number(t.jumlah) : -Number(t.jumlah);
-    return `<tr><td>${i+1}</td><td>${escapeHTML(t.tanggal)}</td>
-    <td>${escapeHTML(t.jenis)}</td><td>${t.jenis === "Setoran" ? rupiah(t.jumlah) : "-"}</td>
-    <td>${t.jenis === "Penarikan" ? rupiah(t.jumlah) : "-"}</td><td>${rupiah(berjalan)}</td></tr>`;
-  }).join("");
-
-  cetakDokumen("Buku Tabungan Siswa",`
-    ${identitasCetak()}
-    <h2 class="judul">BUKU TABUNGAN SISWA</h2>
-    <p><b>Nama:</b> ${escapeHTML(s.nama)} &nbsp;&nbsp; <b>Kelas:</b> ${escapeHTML(s.kelas)}</p>
-    <table><thead><tr><th>No</th><th>Tanggal</th><th>Jenis</th><th>Setoran</th><th>Penarikan</th><th>Saldo</th></tr></thead>
-    <tbody>${rows || `<tr><td colspan="6">Belum ada transaksi.</td></tr>`}</tbody></table>
-    <h3>Saldo Akhir: ${rupiah(saldo(id))}</h3>`);
-}
-
-function backupData() {
-  const blob = new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = "backup-caswari-coin-" + new Date().toISOString().slice(0,10) + ".json";
-  a.click();
-  URL.revokeObjectURL(url);
-}
-
-function restoreData() {
-  const file = document.getElementById("fileRestore").files[0];
-  if (!file) return alert("Pilih file backup terlebih dahulu.");
-  if (!confirm("Restore akan mengganti data saat ini. Lanjutkan?")) return;
-
-  const reader = new FileReader();
-  reader.onload = () => {
-    try {
-      const hasil = JSON.parse(reader.result);
-      if (!hasil || !Array.isArray(hasil.siswa) || !Array.isArray(hasil.transaksi)) {
-        throw new Error("Format file tidak sesuai.");
-      }
-      data = {
-        siswa:hasil.siswa,
-        transaksi:hasil.transaksi,
-        pengaturan:{...data.pengaturan,...(hasil.pengaturan || {})}
-      };
-      simpanData();
-      alert("Data berhasil dipulihkan.");
-      document.getElementById("fileRestore").value = "";
-    } catch(e) {
-      alert("File backup tidak valid atau rusak.");
-    }
-  };
-  reader.readAsText(file);
-}
-
-document.getElementById("transTanggal").value = new Date().toISOString().slice(0,10);
-document.getElementById("transWaktu").value = new Date().toTimeString().slice(0,5);
-
-muatData();
-renderSemua();
-
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js").catch(() => {});
-  });
-}
+'use strict';
+const STORAGE_KEY='caswariCoinDataV2';
+const LEGACY_KEY='caswariCoinDataV1';
+const levels={tk:['Kelompok A','Kelompok B'],sd:['Kelas 1','Kelas 2','Kelas 3','Kelas 4','Kelas 5','Kelas 6'],smp:['Kelas 7','Kelas 8','Kelas 9'],sma:['Kelas 10','Kelas 11','Kelas 12']};
+let data=loadData();let editingStudentId=null,editingTxId=null;
+function blankData(){return {pengaturan:{jenjang:'',namaSekolah:'',npsn:'',alamat:'',kepalaSekolah:'',bendahara:'',jabatan:'Bendahara Tabungan'},guruKelas:{},siswa:[],transaksi:[],nextTx:1};}
+function loadData(){try{const x=JSON.parse(localStorage.getItem(STORAGE_KEY));if(x&&x.pengaturan)return {...blankData(),...x,pengaturan:{...blankData().pengaturan,...x.pengaturan},guruKelas:x.guruKelas||{},siswa:x.siswa||[],transaksi:x.transaksi||[],nextTx:x.nextTx||1};}catch(e){}return blankData();}
+function save(){localStorage.setItem(STORAGE_KEY,JSON.stringify(data));updateHeader();}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function money(n){return new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(Number(n)||0)}
+function dateToday(){return new Date().toISOString().slice(0,10)}
+function currentClasses(){return levels[data.pengaturan.jenjang]||[]}
+function className(v){return v||'-'}
+function updateHeader(){const n=data.pengaturan.namaSekolah||'Aplikasi Tabungan Siswa';document.getElementById('headerSchool').textContent=n;document.getElementById('footerSchool').textContent=n;}
+function showPage(page){document.querySelectorAll('main>section').forEach(s=>s.classList.add('hidden'));document.getElementById('page-'+page).classList.remove('hidden');document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));if(page==='dashboard')renderDashboard();if(page==='students')renderStudents();if(page==='history')renderHistory();if(page==='settings')renderSettings();if(page==='reports')refreshReportOptions();}
+document.getElementById('nav').addEventListener('click',e=>{const b=e.target.closest('button[data-page]');if(b)showPage(b.dataset.page)});
+function updateSelect(id,items,placeholder='Pilih kelas',keep=true){const el=document.getElementById(id);if(!el)return;const old=keep?el.value:'';el.innerHTML=`<option value="">${placeholder}</option>`+items.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join('');if(items.includes(old))el.value=old;}
+function refreshClassSelects(){const c=currentClasses();['studentClassFilter','filterClass','reportClass','reportStudentClass'].forEach(id=>updateSelect(id,c,'Semua kelas'));updateSelect('txClass',c,'Pilih kelas');}
+function fillStudentOptions(studentId,classId){const c=document.getElementById(classId)?.value||'';const el=document.getElementById(studentId);if(!el)return;const previous=el.value;if(!c){el.innerHTML='<option value="">Pilih kelas terlebih dahulu</option>';return;}const list=data.siswa.filter(s=>s.aktif!==false&&s.kelas===c).sort((a,b)=>a.nama.localeCompare(b.nama,'id'));if(!list.length){el.innerHTML='<option value="">Belum ada siswa di kelas ini</option>';return;}el.innerHTML='<option value="">Pilih nama siswa</option>'+list.map(s=>`<option value="${esc(s.id)}">${esc(s.nama)}</option>`).join('');if(list.some(s=>s.id===previous))el.value=previous;}
+function renderDashboard(){const active=data.siswa.filter(s=>s.aktif!==false);const totalDep=data.transaksi.filter(t=>t.jenis==='setoran').reduce((a,t)=>a+Number(t.jumlah),0),totalWit=data.transaksi.filter(t=>t.jenis==='penarikan').reduce((a,t)=>a+Number(t.jumlah),0);document.getElementById('statStudents').textContent=active.length;document.getElementById('statDeposits').textContent=money(totalDep);document.getElementById('statWithdrawals').textContent=money(totalWit);document.getElementById('statBalance').textContent=money(active.reduce((a,s)=>a+balance(s.id),0));document.getElementById('setupNotice').classList.toggle('hidden',!!data.pengaturan.jenjang&&!!data.pengaturan.namaSekolah);const recent=[...data.transaksi].sort(sortTxDesc).slice(0,6);document.getElementById('recentTransactions').innerHTML=recent.length?txTable(recent,false):'<div class="empty">Belum ada transaksi.</div>';}
+function balance(studentId,untilId=null){let b=0;const tx=[...data.transaksi].filter(t=>t.siswaId===studentId).sort(sortTxAsc);for(const t of tx){if(untilId&&t.id===untilId)break;b+=t.jenis==='setoran'?Number(t.jumlah):-Number(t.jumlah);}return b;}
+function sortTxAsc(a,b){return (a.tanggal||'').localeCompare(b.tanggal||'')||(a.waktu||'').localeCompare(b.waktu||'')||a.id.localeCompare(b.id)}function sortTxDesc(a,b){return sortTxAsc(b,a)}
+function studentById(id){return data.siswa.find(s=>s.id===id)}
+function txTable(rows,actions=true){return `<div class="table-wrap"><table><thead><tr><th>Tanggal</th><th>Kode</th><th>Siswa</th><th>Kelas</th><th>Jenis</th><th class="num">Jumlah</th>${actions?'<th>Aksi</th>':''}</tr></thead><tbody>${rows.map(t=>{const s=studentById(t.siswaId);return `<tr><td>${esc(t.tanggal)} ${esc(t.waktu||'')}</td><td>${esc(t.kode)}</td><td>${esc(s?.nama||'Siswa diarsipkan')}</td><td>${esc(s?.kelas||'-')}</td><td><span class="pill">${t.jenis==='setoran'?'Setoran':'Penarikan'}</span></td><td class="num">${money(t.jumlah)}</td>${actions?`<td><button class="small secondary" onclick="editTransaction('${t.id}')">Edit</button> <button class="small danger" onclick="deleteTransaction('${t.id}')">Hapus</button></td>`:''}</tr>`}).join('')}</tbody></table></div>`}
+function renderStudents(){refreshClassSelects();const q=(document.getElementById('studentSearch').value||'').toLocaleLowerCase('id'),c=document.getElementById('studentClassFilter').value;const list=data.siswa.filter(s=>(s.aktif!==false)&&(!c||s.kelas===c)&&(!q||s.nama.toLocaleLowerCase('id').includes(q)||String(s.nis||'').toLowerCase().includes(q))).sort((a,b)=>a.nama.localeCompare(b.nama,'id'));document.getElementById('studentTable').innerHTML=list.length?`<table><thead><tr><th>Nama Siswa</th><th>NIS/NISN</th><th>Kelas</th><th>Saldo</th><th>Aksi</th></tr></thead><tbody>${list.map(s=>`<tr><td><b>${esc(s.nama)}</b></td><td>${esc(s.nis||'-')}</td><td>${esc(s.kelas)}</td><td>${money(balance(s.id))}</td><td><button class="small secondary" onclick="openStudent('${s.id}')">Edit</button> <button class="small secondary" onclick="showStudentCard('${s.id}')">QR / Buku</button> <button class="small danger" onclick="deleteStudent('${s.id}')">Hapus</button></td></tr>`).join('')}</tbody></table>`:'<div class="empty">Belum ada siswa. Tambahkan siswa pertama.</div>';}
+function openStudent(id=null){editingStudentId=id;const s=id?studentById(id):null;const classes=currentClasses();if(!classes.length){alert('Pilih dan simpan jenjang pendidikan terlebih dahulu di menu Pengaturan.');showPage('settings');return;}document.getElementById('modalRoot').innerHTML=`<div class="modal-bg" onclick="if(event.target===this)closeModal()"><div class="modal"><button class="close" onclick="closeModal()">Tutup</button><h3>${s?'Edit':'Tambah'} Data Siswa</h3><div class="grid"><div class="field"><label>Nama siswa *</label><input id="mStudentName" value="${esc(s?.nama||'')}" placeholder="Nama lengkap"></div><div class="field"><label>NIS/NISN (opsional)</label><input id="mStudentNis" value="${esc(s?.nis||'')}" placeholder="Boleh dikosongkan"></div><div class="field"><label>Kelas/kelompok *</label><select id="mStudentClass">${classes.map(c=>`<option ${s?.kelas===c?'selected':''} value="${esc(c)}">${esc(c)}</option>`).join('')}</select></div></div><div class="actions"><button onclick="saveStudent()">Simpan Siswa</button><button class="secondary" onclick="closeModal()">Batal</button></div></div></div>`;}
+function closeModal(){document.getElementById('modalRoot').innerHTML='';}
+function saveStudent(){const nama=document.getElementById('mStudentName').value.trim(),nis=document.getElementById('mStudentNis').value.trim(),kelas=document.getElementById('mStudentClass').value;if(!nama||!kelas){alert('Nama dan kelas wajib diisi.');return;}if(editingStudentId){const s=studentById(editingStudentId);s.nama=nama;s.nis=nis;s.kelas=kelas;}else{data.siswa.push({id:'S-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,7),nama,nis,kelas,aktif:true,dibuat:new Date().toISOString()});}save();closeModal();renderStudents();renderDashboard();}
+function deleteStudent(id){const s=studentById(id);if(!s)return;if(data.transaksi.some(t=>t.siswaId===id)){if(!confirm('Siswa ini memiliki riwayat transaksi. Siswa akan diarsipkan agar catatan transaksi tetap aman. Lanjutkan?'))return;s.aktif=false;}else{if(!confirm('Hapus data siswa ini?'))return;data.siswa=data.siswa.filter(x=>x.id!==id);}save();renderStudents();renderDashboard();}
+function resetTxForm(){editingTxId=null;document.getElementById('txType').value='setoran';document.getElementById('txAmount').value='';document.getElementById('txNote').value='';document.getElementById('txDate').value=dateToday();document.getElementById('txTime').value=new Date().toTimeString().slice(0,5);document.querySelector('#page-transactions h2').textContent='Input Transaksi Tabungan';document.querySelector('#page-transactions .actions button').textContent='Simpan Transaksi';}
+function newCode(){const n=data.nextTx++;return 'TRX-'+String(n).padStart(4,'0')}
+function saveTransaction(){const jenis=document.getElementById('txType').value,siswaId=document.getElementById('txStudent').value,jumlah=Number(document.getElementById('txAmount').value),tanggal=document.getElementById('txDate').value,waktu=document.getElementById('txTime').value,keterangan=document.getElementById('txNote').value.trim();if(!document.getElementById('txClass').value||!siswaId||!tanggal||!jumlah||jumlah<=0){alert('Pilih kelas, siswa, tanggal, dan jumlah lebih dari nol.');return;}const s=studentById(siswaId);if(!s){alert('Data siswa tidak ditemukan.');return;}const old=editingTxId?data.transaksi.find(t=>t.id===editingTxId):null;const candidate=old?{...old,siswaId,jenis,jumlah,tanggal,waktu,keterangan}:{id:'T-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,6),kode:'',siswaId,jenis,jumlah,tanggal,waktu,keterangan};const proposed=data.transaksi.filter(t=>t.id!==editingTxId).concat(candidate);const balances={};for(const t of proposed.sort(sortTxAsc)){balances[t.siswaId]=(balances[t.siswaId]||0)+(t.jenis==='setoran'?Number(t.jumlah):-Number(t.jumlah));if(balances[t.siswaId]<0){alert('Transaksi ini menyebabkan saldo menjadi minus pada '+t.tanggal+'. Periksa jumlah atau tanggal transaksi.');return;}}if(old){Object.assign(old,{siswaId,jenis,jumlah,tanggal,waktu,keterangan});}else{candidate.kode=newCode();data.transaksi.push(candidate);}save();alert('Transaksi berhasil disimpan.');resetTxForm();renderDashboard();}
+function editTransaction(id){const t=data.transaksi.find(x=>x.id===id);if(!t)return;editingTxId=id;showPage('transactions');document.getElementById('txType').value=t.jenis;document.getElementById('txClass').value=studentById(t.siswaId)?.kelas||'';fillStudentOptions('txStudent','txClass');document.getElementById('txStudent').value=t.siswaId;document.getElementById('txAmount').value=t.jumlah;document.getElementById('txDate').value=t.tanggal;document.getElementById('txTime').value=t.waktu||'';document.getElementById('txNote').value=t.keterangan||'';document.querySelector('#page-transactions h2').textContent='Edit Transaksi '+t.kode;document.querySelector('#page-transactions .actions button').textContent='Simpan Perubahan';}
+function deleteTransaction(id){const t=data.transaksi.find(x=>x.id===id);if(!t||!confirm('Hapus transaksi '+t.kode+'? Saldo siswa akan dihitung ulang.'))return;data.transaksi=data.transaksi.filter(x=>x.id!==id);save();renderHistory();renderDashboard();}
+function filteredTransactions(){const from=document.getElementById('filterFrom').value,to=document.getElementById('filterTo').value,jenis=document.getElementById('filterType').value,kelas=document.getElementById('filterClass').value,q=(document.getElementById('filterName').value||'').toLocaleLowerCase('id');return data.transaksi.filter(t=>{const s=studentById(t.siswaId);return(!from||t.tanggal>=from)&&(!to||t.tanggal<=to)&&(!jenis||t.jenis===jenis)&&(!kelas||s?.kelas===kelas)&&(!q||s?.nama.toLocaleLowerCase('id').includes(q));}).sort(sortTxDesc)}
+function renderHistory(){refreshClassSelects();const rows=filteredTransactions(),dep=rows.filter(t=>t.jenis==='setoran').reduce((a,t)=>a+Number(t.jumlah),0),wit=rows.filter(t=>t.jenis==='penarikan').reduce((a,t)=>a+Number(t.jumlah),0),allDep=data.transaksi.filter(t=>t.jenis==='setoran').reduce((a,t)=>a+Number(t.jumlah),0),allWit=data.transaksi.filter(t=>t.jenis==='penarikan').reduce((a,t)=>a+Number(t.jumlah),0),allBal=data.siswa.reduce((a,s)=>a+balance(s.id),0);document.getElementById('historySummary').innerHTML=`<div class="stat"><small>Setoran sesuai filter</small><strong>${money(dep)}</strong></div><div class="stat"><small>Penarikan sesuai filter</small><strong>${money(wit)}</strong></div><div class="stat"><small>Total setoran sepanjang data</small><strong>${money(allDep)}</strong></div><div class="stat"><small>Total penarikan sepanjang data</small><strong>${money(allWit)}</strong></div><div class="stat"><small>Saldo terkini seluruh siswa</small><strong>${money(allBal)}</strong></div>`;document.getElementById('historyTable').innerHTML=rows.length?txTable(rows,true):'<div class="empty">Tidak ada transaksi sesuai filter.</div>';}
+function saveSettings(){const jenjang=document.getElementById('setLevel').value,namaSekolah=document.getElementById('setSchool').value.trim();if(!jenjang||!namaSekolah){alert('Jenjang pendidikan dan nama sekolah wajib diisi.');return;}const old=data.pengaturan.jenjang;data.pengaturan={...data.pengaturan,jenjang,namaSekolah,npsn:document.getElementById('setNpsn').value.trim(),alamat:document.getElementById('setAddress').value.trim(),kepalaSekolah:document.getElementById('setPrincipal').value.trim(),bendahara:document.getElementById('setTreasurer').value.trim(),jabatan:document.getElementById('setPosition').value.trim()};if(old!==jenjang){for(const s of data.siswa){if(!levels[jenjang].includes(s.kelas))s.kelas='';}}save();renderSettings();refreshClassSelects();renderDashboard();alert('Identitas sekolah berhasil disimpan.');}
+function renderSettings(){const p=data.pengaturan;document.getElementById('setLevel').value=p.jenjang;document.getElementById('setSchool').value=p.namaSekolah;document.getElementById('setNpsn').value=p.npsn;document.getElementById('setAddress').value=p.alamat;document.getElementById('setPrincipal').value=p.kepalaSekolah;document.getElementById('setTreasurer').value=p.bendahara;document.getElementById('setPosition').value=p.jabatan;const c=currentClasses();document.getElementById('classTeacherSettings').innerHTML=c.length?`<div class="grid">${c.map(k=>`<div class="field"><label>${esc(k)}</label><input data-teacher="${esc(k)}" value="${esc(data.guruKelas[k]||'')}" placeholder="Nama guru penanggung jawab"></div>`).join('')}</div>`:'<p class="muted">Simpan jenjang pendidikan terlebih dahulu.</p>';}
+function saveTeachers(){document.querySelectorAll('[data-teacher]').forEach(el=>data.guruKelas[el.dataset.teacher]=el.value.trim());save();alert('Nama guru penanggung jawab kelas berhasil disimpan.');}
+function toggleReportControls(){const student=document.getElementById('reportType').value==='student';document.getElementById('reportClassWrap').classList.toggle('hidden',student);document.getElementById('reportStudentWrap').classList.toggle('hidden',!student);document.getElementById('reportStudentPickWrap').classList.toggle('hidden',!student);}
+function refreshReportOptions(){refreshClassSelects();fillStudentOptions('reportStudent','reportStudentClass');toggleReportControls();}
+function backupData(){const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a'),url=URL.createObjectURL(blob);a.href=url;a.download='CASWARI-COIN-BACKUP-'+dateToday()+'.json';a.click();URL.revokeObjectURL(url);}
+function restoreData(e){const file=e.target.files[0];if(!file)return;const reader=new FileReader();reader.onload=()=>{try{const x=JSON.parse(reader.result);if(!x.pengaturan||!Array.isArray(x.siswa)||!Array.isArray(x.transaksi))throw new Error('Format tidak sesuai');if(!confirm('Pulihkan data dari file ini? Data CASWARI COIN saat ini akan diganti. Sebaiknya unduh backup terlebih dahulu.'))return;data={...blankData(),...x,pengaturan:{...blankData().pengaturan,...x.pengaturan},guruKelas:x.guruKelas||{},nextTx:x.nextTx||1};save();renderSettings();renderDashboard();alert('Data berhasil dipulihkan.');}catch(err){alert('File backup tidak valid atau rusak.');}};reader.readAsText(file);e.target.value='';}
+function schoolHeader(){const p=data.pengaturan;return `<div class="print-head"><div class="print-brand">CASWARI COIN</div><div class="print-school">${esc(p.namaSekolah||'NAMA SEKOLAH')}</div>${p.npsn?`<div class="print-npsn">NPSN: ${esc(p.npsn)}</div>`:''}${p.alamat?`<div class="print-address">${esc(p.alamat)}</div>`:''}</div>`}
+function footerPrint(){return `<div class="print-foot"><b>CASWARI COIN</b> <span style="color:#555">|</span> ${esc(data.pengaturan.namaSekolah||'Nama Sekolah')}</div>`}
+function qrMarkup(student){const payload=JSON.stringify({app:'CASWARI COIN',studentId:student.id});return `<div class="print-qr" data-qr="${esc(payload)}"><div class="qr-fallback" style="font-size:8px;text-align:center">ID SISWA<br>${esc(student.id)}</div></div>`}
+function makePrintShell(title,body){document.getElementById('printRoot').innerHTML=`<div class="print-sheet">${schoolHeader()}<div class="print-title">${title}</div>${body}${footerPrint()}</div>`;document.querySelectorAll('#printRoot [data-qr]').forEach(el=>{if(window.QRCode){el.innerHTML='';new QRCode(el,{text:el.dataset.qr,width:88,height:88,colorDark:'#111111',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});}});setTimeout(()=>window.print(),350);}
+function printHistory(){const rows=filteredTransactions(),dep=rows.filter(t=>t.jenis==='setoran').reduce((a,t)=>a+Number(t.jumlah),0),wit=rows.filter(t=>t.jenis==='penarikan').reduce((a,t)=>a+Number(t.jumlah),0),balanceAll=data.siswa.reduce((a,s)=>a+balance(s.id),0);const body=`<div class="print-meta">Dicetak: ${new Date().toLocaleString('id-ID')} | Jumlah transaksi: ${rows.length}</div><div class="print-summary-wide"><span>Total setoran sesuai filter: <b>${money(dep)}</b></span><span>Total penarikan sesuai filter: <b>${money(wit)}</b></span><span>Saldo terkini seluruh siswa: <b>${money(balanceAll)}</b></span></div><table><thead><tr><th>Tanggal</th><th>Kode</th><th>Nama Siswa</th><th>Kelas</th><th>Keterangan</th><th>Setoran</th><th>Penarikan</th></tr></thead><tbody>${rows.map(t=>{const s=studentById(t.siswaId);return `<tr><td>${esc(t.tanggal)} ${esc(t.waktu||'')}</td><td>${esc(t.kode)}</td><td>${esc(s?.nama||'Siswa diarsipkan')}</td><td>${esc(s?.kelas||'-')}</td><td>${esc(t.keterangan||t.jenis)}</td><td>${t.jenis==='setoran'?money(t.jumlah):'-'}</td><td>${t.jenis==='penarikan'?money(t.jumlah):'-'}</td></tr>`}).join('')}</tbody></table>`;makePrintShell('RIWAYAT TRANSAKSI',body);}
+function printReport(){if(document.getElementById('reportType').value==='student'){const id=document.getElementById('reportStudent').value;if(!id){alert('Pilih siswa terlebih dahulu.');return;}printStudentReport(id);}else{const kelas=document.getElementById('reportClass').value;if(!kelas){alert('Pilih kelas terlebih dahulu.');return;}printClassReport(kelas);}}
+function printClassReport(kelas){const list=data.siswa.filter(s=>s.kelas===kelas&&s.aktif!==false).sort((a,b)=>a.nama.localeCompare(b.nama,'id'));const total=list.reduce((a,s)=>a+balance(s.id),0),guru=data.guruKelas[kelas]||'................................';const body=`<div class="print-meta">Kelas/Kelompok: <b>${esc(kelas)}</b></div><table><thead><tr><th>No.</th><th>Nama Siswa</th><th>NIS/NISN</th><th>Saldo Tabungan</th></tr></thead><tbody>${list.map((s,i)=>`<tr><td>${i+1}</td><td>${esc(s.nama)}</td><td>${esc(s.nis||'-')}</td><td>${money(balance(s.id))}</td></tr>`).join('')}<tr><th colspan="3" style="text-align:right">TOTAL TABUNGAN KELAS</th><th>${money(total)}</th></tr></tbody></table><div class="signatures"><div>Mengetahui,<br>Kepala Sekolah<div class="sign-space"></div><b>${esc(data.pengaturan.kepalaSekolah||'................................')}</b></div><div>Guru Kelas / Penanggung Jawab<div class="sign-space"></div><b>${esc(guru)}</b></div></div>`;makePrintShell('BUKU TABUNGAN PER KELAS',body);}
+function printStudentReport(id){const s=studentById(id);if(!s)return;const tx=data.transaksi.filter(t=>t.siswaId===id).sort(sortTxAsc);let running=0;const rows=tx.map(t=>{running+=t.jenis==='setoran'?Number(t.jumlah):-Number(t.jumlah);return `<tr><td>${esc(t.tanggal)} ${esc(t.waktu||'')}</td><td>${esc(t.kode)}</td><td>${esc(t.keterangan||(t.jenis==='setoran'?'Setoran':'Penarikan'))}</td><td>${t.jenis==='setoran'?money(t.jumlah):'-'}</td><td>${t.jenis==='penarikan'?money(t.jumlah):'-'}</td><td>${money(running)}</td></tr>`}).join('');const dep=tx.filter(t=>t.jenis==='setoran').reduce((a,t)=>a+Number(t.jumlah),0),wit=tx.filter(t=>t.jenis==='penarikan').reduce((a,t)=>a+Number(t.jumlah),0),guru=data.guruKelas[s.kelas]||'................................';const ident=`<div class="print-ident"><div class="ident-lines"><div><b>Nama</b>: ${esc(s.nama)}</div>${s.nis?`<div><b>NIS/NISN</b>: ${esc(s.nis)}</div>`:''}<div><b>Kelas</b>: ${esc(s.kelas)}</div><div><b>Guru Kelas</b>: ${esc(guru)}</div></div>${qrMarkup(s)}</div>`;const body=ident+`<table><thead><tr><th>Tanggal</th><th>Kode</th><th>Keterangan</th><th>Setoran</th><th>Penarikan</th><th>Saldo</th></tr></thead><tbody>${rows||'<tr><td colspan="6" style="text-align:center">Belum ada transaksi</td></tr>'}</tbody></table><div class="summary"><div><span>Total Setoran</span><b>${money(dep)}</b></div><div><span>Total Penarikan</span><b>${money(wit)}</b></div><div class="balance"><span>SALDO AKHIR</span><span>${money(balance(id))}</span></div></div><div class="signatures"><div>Mengetahui,<br>Kepala Sekolah<div class="sign-space"></div><b>${esc(data.pengaturan.kepalaSekolah||'................................')}</b></div><div>Guru Kelas / Penanggung Jawab<div class="sign-space"></div><b>${esc(guru)}</b></div></div>`;makePrintShell('BUKU TABUNGAN SISWA',body);}
+function showStudentCard(id){const s=studentById(id);if(!s)return;const tx=data.transaksi.filter(t=>t.siswaId===id).sort(sortTxAsc);let running=0;const rows=tx.map(t=>{running+=t.jenis==='setoran'?Number(t.jumlah):-Number(t.jumlah);return `<tr><td>${esc(t.tanggal)}</td><td>${esc(t.kode)}</td><td>${esc(t.jenis)}</td><td>${money(t.jumlah)}</td><td>${money(running)}</td></tr>`}).join('');makePrintShell('BUKU TABUNGAN SISWA',`<div class="print-ident"><div class="ident-lines"><div><b>Nama</b>: ${esc(s.nama)}</div>${s.nis?`<div><b>NIS/NISN</b>: ${esc(s.nis)}</div>`:''}<div><b>Kelas</b>: ${esc(s.kelas)}</div></div>${qrMarkup(s)}</div><table><thead><tr><th>Tanggal</th><th>Kode</th><th>Jenis</th><th>Jumlah</th><th>Saldo</th></tr></thead><tbody>${rows}</tbody></table><div class="summary balance">SALDO AKHIR: ${money(balance(id))}</div>`);}
+// Initial setup
+refreshClassSelects();document.getElementById('txDate').value=dateToday();document.getElementById('txTime').value=new Date().toTimeString().slice(0,5);updateHeader();renderDashboard();
+if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('service-worker.js').catch(()=>{});});}
 </script>
-
-</body>
-</html>
+</body></html>
