@@ -5,6 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#14243a">
+<link rel="manifest" href="manifest.json">
 <title>CASWARI COIN</title>
 <style>
 :root {
@@ -465,5 +466,17 @@ document.getElementById("waktu").value=waktuSekarang();
 isiPengaturan();
 tampilkanSemua();
 </script>
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("./service-worker.js")
+      .catch(function(error) {
+        console.log("Service Worker gagal:", error);
+      });
+  });
+}
+</script>
+
 </body>
 </html>
