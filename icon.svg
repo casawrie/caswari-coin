@@ -1,0 +1,11 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="110" fill="#14243A"/>
+  <rect x="22" y="22" width="468" height="468" rx="95" fill="none" stroke="#D8B66A" stroke-width="12"/>
+  <text x="256" y="300" text-anchor="middle"
+        font-family="Arial,sans-serif" font-size="190"
+        font-weight="bold" fill="#D8B66A">CC</text>
+  <text x="256" y="390" text-anchor="middle"
+        font-family="Arial,sans-serif" font-size="35"
+        font-weight="bold" fill="#FFFFFF">CASWARI</text>
+</svg>
